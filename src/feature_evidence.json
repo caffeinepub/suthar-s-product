@@ -1,0 +1,235 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-create-a-cohesive-modern-minimal-premium-visual-theme-for-suthar-s-product-that-feels-earthy-and-artisan-crafted-warm-wood-browns-beige-off-white-charcoal-with-generous-whitespace-subtle-shadows-and-calm-hover-scroll-animations-apply-consistently-across-all-pages-and-components",
+      "featureTitle": "Create a cohesive, modern, minimal, premium visual theme for “Suthar’s Product” that feels earthy and artisan-crafted (warm wood browns, beige/off-white, charcoal), with generous whitespace, subtle shadows, and calm hover/scroll animations; apply consistently across all pages and components.",
+      "files": [
+        "frontend/src/components/SiteLayout.tsx",
+        "frontend/src/index.css",
+        "frontend/tailwind.config.js"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-the-site-structure-and-routing-for-home-products-product-detail-one-route-per-product-contact-and-an-order-confirmation-screen",
+      "featureTitle": "Implement the site structure and routing for: Home, Products, Product Detail (one route per product), Contact, and an Order Confirmation screen.",
+      "files": [
+        "frontend/src/App.tsx",
+        "frontend/src/components/PrimaryNav.tsx",
+        "frontend/src/components/SiteLayout.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-home-page-hero-section-with-a-large-product-wood-themed-image-the-tagline-crafted-in-wood-designed-with-soul-and-cta-buttons-view-products-and-order-now-that-navigate-appropriately",
+      "featureTitle": "Build the Home page hero section with a large product/wood-themed image, the tagline “Crafted in Wood. Designed with Soul.”, and CTA buttons “View Products” and “Order Now” that navigate appropriately.",
+      "files": [
+        "frontend/src/data/products.ts",
+        "frontend/src/pages/HomePage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-3"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-a-products-page-with-exactly-two-minimal-premium-product-cards-parametric-wall-art-and-wooden-lamp-each-card-must-show-a-high-quality-image-product-name-short-description-price-and-an-order-via-email-button",
+      "featureTitle": "Implement a Products page with exactly two minimal premium product cards: Parametric Wall Art and Wooden Lamp; each card must show a high-quality image, product name, short description, price, and an “Order via Email” button.",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/data/products.ts",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/utils/mailto.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-4"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-product-detail-pages-for-both-products-with-a-large-image-gallery-clean-typography-product-description-material-details-dimensions-and-clearly-displayed-price",
+      "featureTitle": "Implement Product Detail pages for both products with: a large image gallery, clean typography, product description, material details, dimensions, and clearly displayed price.",
+      "files": [
+        "frontend/src/components/ImageGallery.tsx",
+        "frontend/src/data/products.ts",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-5"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-an-on-site-order-form-no-email-sending-on-the-product-detail-page-with-fields-name-phone-email-address-product-name-auto-filled-from-the-product-quantity-validate-inputs-and-submit-to-an-on-screen-confirmation-flow",
+      "featureTitle": "Implement an on-site Order Form (no email sending) on the Product Detail page with fields: Name, Phone, Email, Address, Product Name (auto-filled from the product), Quantity; validate inputs and submit to an on-screen confirmation flow.",
+      "files": [
+        "frontend/src/components/OrderForm.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-6"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-create-an-order-confirmation-payment-screen-that-displays-thank-you-for-your-order-please-complete-payment-via-upi-to-confirm-and-shows-the-upi-id-7340565016-ybl-clearly-along-with-a-scannable-upi-qr-code-image",
+      "featureTitle": "Create an Order Confirmation & Payment screen that displays: “Thank you for your order. Please complete payment via UPI to confirm.” and shows the UPI ID 7340565016@ybl clearly along with a scannable UPI QR code image.",
+      "files": [
+        "frontend/src/components/PaymentUPIBlock.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-7"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-implement-order-via-email-buttons-as-a-mailto-based-fallback-not-server-side-email-clicking-opens-the-user-s-email-client-with-recipient-set-to-gtmaster114-gmail-com-and-prefilled-subject-body-including-product-name-and-the-key-order-fields",
+      "featureTitle": "Implement “Order via Email” buttons as a mailto-based fallback (not server-side email): clicking opens the user’s email client with recipient set to gtmaster114@gmail.com and prefilled subject/body including product name and the key order fields.",
+      "files": [
+        "frontend/src/components/ProductCard.tsx",
+        "frontend/src/pages/ProductsPage.tsx",
+        "frontend/src/utils/mailto.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-8"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-build-the-contact-page-to-display-the-business-email-address-gtmaster114-gmail-com-and-a-phone-number-section-plus-a-simple-contact-form-name-email-message-that-uses-a-mailto-fallback-no-email-sending-service",
+      "featureTitle": "Build the Contact page to display the business email address (gtmaster114@gmail.com) and a phone number section, plus a simple contact form (Name, Email, Message) that uses a mailto fallback (no email sending service).",
+      "files": [
+        "frontend/src/components/ContactForm.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/utils/mailto.ts"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-9"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-the-site-is-mobile-first-responsive-seo-friendly-and-fast-loading-semantic-headings-accessible-form-labels-optimized-images-and-sensible-meta-title-tags-per-page",
+      "featureTitle": "Ensure the site is mobile-first, responsive, SEO-friendly, and fast-loading: semantic headings, accessible form labels, optimized images, and sensible meta/title tags per page.",
+      "files": [
+        "frontend/index.html",
+        "frontend/src/components/Seo.tsx",
+        "frontend/src/pages/ContactPage.tsx",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-10"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-generated-static-image-assets-to-the-project-and-render-them-in-the-ui-from-frontend-public-assets-generated-hero-image-product-images-subtle-wood-texture-background-and-upi-qr-code",
+      "featureTitle": "Add generated static image assets to the project and render them in the UI from frontend/public/assets/generated (hero image, product images, subtle wood texture/background, and UPI QR code).",
+      "files": [
+        "frontend/src/index.css",
+        "frontend/src/pages/HomePage.tsx",
+        "frontend/src/pages/OrderConfirmationPage.tsx",
+        "frontend/src/pages/ProductDetailPage.tsx",
+        "frontend/src/pages/ProductsPage.tsx"
+      ],
+      "components": [
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-11"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

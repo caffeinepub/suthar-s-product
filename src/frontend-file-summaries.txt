@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with routes for Home, Products, Product Detail, Contact, and Order Confirmation pages (with search param validation), all wrapped in SiteLayout.",
+  "frontend/src/components/SiteLayout.tsx": "Shared layout wrapper component that renders the primary navigation header, main content outlet, and footer with Heart icon and attribution link.",
+  "frontend/src/components/PrimaryNav.tsx": "Responsive navigation header component with mobile menu toggle, displaying links to Home, Products, and Contact pages with active state highlighting.",
+  "frontend/src/components/Seo.tsx": "SEO helper component that dynamically sets document title and meta description for each page route.",
+  "frontend/src/data/products.ts": "Static product catalog defining two products (Parametric Wall Art and Wooden Lamp) with complete details including images, descriptions, specifications, and pricing.",
+  "frontend/src/utils/mailto.ts": "Utility functions to generate properly encoded mailto links for order inquiries and contact form submissions to gtmaster114@gmail.com.",
+  "frontend/src/pages/HomePage.tsx": "Home page component featuring hero section with tagline \"Crafted in Wood. Designed with Soul.\", CTA buttons using navigate with proper params, and a \"Why Suthar's Product\" section.",
+  "frontend/src/pages/ProductsPage.tsx": "Products listing page displaying two product cards in a responsive grid with navigation to individual product detail pages using proper TanStack Router params.",
+  "frontend/src/components/ProductCard.tsx": "Reusable product card component showing product image, name, description, price, and \"Order via Email\" button with mailto functionality.",
+  "frontend/src/pages/ProductDetailPage.tsx": "Product detail page with image gallery, specifications, pricing, and integrated order form for placing orders.",
+  "frontend/src/components/ImageGallery.tsx": "Image gallery component with main image display and thumbnail navigation for viewing multiple product images.",
+  "frontend/src/components/OrderForm.tsx": "Order form component with validation for name, phone, email, address, and quantity fields that navigates to confirmation page with search params on submit.",
+  "frontend/src/pages/OrderConfirmationPage.tsx": "Order confirmation page displaying order summary from search params and UPI payment instructions with QR code after successful form submission.",
+  "frontend/src/components/PaymentUPIBlock.tsx": "Reusable UPI payment display component showing UPI ID 7340565016@ybl, QR code image, and payment instructions.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page displaying business email, phone placeholder, and contact form for customer inquiries.",
+  "frontend/src/components/ContactForm.tsx": "Contact form component with validation that opens user's email client via mailto link with prefilled message details.",
+  "frontend/src/index.css": "Global styles with earthy OKLCH color palette (warm wood browns, beige, charcoal), subtle wood texture background, and smooth scrolling behavior.",
+  "frontend/tailwind.config.js": "Tailwind configuration extending theme with Inter font family, custom shadows, and design tokens aligned with the premium earthy aesthetic.",
+  "frontend/index.html": "HTML entry point with baseline meta description for SEO, proper viewport configuration, and consistent double-quote attribute syntax."
+}

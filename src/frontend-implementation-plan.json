@@ -1,0 +1,392 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Suthar’s Product minimal premium storefront (UPI-only confirmation, mailto fallback)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Apply a cohesive earthy, artisan-crafted premium visual theme with whitespace, subtle shadows, and calm hover/scroll animations across the site.",
+      "acceptanceCriteria": [
+        "All pages share a consistent color palette, typography, spacing, and component styling aligned with an earthy premium aesthetic (no blue/purple-dominant theme).",
+        "Buttons/cards include subtle hover states; page transitions/scrolling feel smooth without heavy effects.",
+        "Layout is uncluttered and premium (ample whitespace, restrained decorative elements)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/index.css",
+          "operation": "create",
+          "description": "Create global styles using Tailwind layers and CSS variables for an earthy palette (warm wood browns, beige/off-white, charcoal), premium typography defaults, subtle shadows, smooth scrolling, and calm hover/focus transitions; include a subtle wood texture background reference using frontend/public/assets/generated/wood-texture-subtle.dim_2048x2048.png."
+        },
+        {
+          "path": "frontend/tailwind.config.js",
+          "operation": "modify",
+          "description": "Extend theme tokens (colors/shadows/radius/animations) to support the premium earthy aesthetic consistently across pages and shadcn/ui usage."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "create",
+          "description": "Create a shared layout wrapper (header/nav + main container + footer) that enforces spacing/whitespace and consistent styling; use shadcn-ui components (e.g., Button) for consistent premium UI controls. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Implement routing for Home, Products, Product Detail (per product), Contact, and Order Confirmation screens with readable paths and refresh-safe rendering.",
+      "acceptanceCriteria": [
+        "Navigation allows reaching Home, Products, each Product Detail page, Contact, and Order Confirmation.",
+        "Routes are SEO-friendly and readable (e.g., /products and product-specific paths).",
+        "All routes render correctly on refresh (no blank pages)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "create",
+          "description": "Create the app root component and wire client-side routing for /, /products, /products/:slug (one per product), /contact, and /order-confirmation; wrap routed views with SiteLayout."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "create",
+          "description": "Create the Home route page component and export as a routable view."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "create",
+          "description": "Create the Products route page component and export as a routable view."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "create",
+          "description": "Create the Product Detail route page component that loads product data by route slug and renders gallery + details + order form."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "create",
+          "description": "Create the Contact route page component and export as a routable view."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "create",
+          "description": "Create the Order Confirmation route page component and export as a routable view."
+        },
+        {
+          "path": "frontend/src/components/PrimaryNav.tsx",
+          "operation": "create",
+          "description": "Implement header navigation links to Home, Products, and Contact (and ensure order confirmation remains reachable via the form flow) with mobile-first responsive styling."
+        },
+        {
+          "path": "frontend/src/components/SiteLayout.tsx",
+          "operation": "modify",
+          "description": "Wire PrimaryNav into the shared layout and ensure consistent page container spacing and responsive behavior."
+        }
+      ]
+    },
+    {
+      "id": "REQ-3",
+      "summary": "Build the Home hero section with the provided tagline, a wood-themed hero image, and CTAs that navigate to the appropriate ordering entry points.",
+      "acceptanceCriteria": [
+        "Hero displays the tagline exactly as provided.",
+        "“View Products” navigates to the Products page.",
+        "“Order Now” navigates to Products or to a primary ordering entry point (e.g., first product detail) without requiring email sending."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Implement the hero section using frontend/public/assets/generated/hero-wood.dim_1600x900.png, render the tagline exactly “Crafted in Wood. Designed with Soul.”, and add two CTAs that navigate to /products and a primary ordering entry point (e.g., first product detail). Use shadcn-ui Button for CTAs. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/data/products.ts",
+          "operation": "create",
+          "description": "Define a minimal static catalog for exactly two products (slugs, names, short descriptions, prices, images) so Home CTAs can navigate deterministically (e.g., Order Now to the first product’s detail route)."
+        }
+      ]
+    },
+    {
+      "id": "REQ-4",
+      "summary": "Implement a Products page showing exactly two premium product cards with required fields and an “Order via Email” CTA.",
+      "acceptanceCriteria": [
+        "Only two products are shown.",
+        "Each product card includes image, name, short description, and price.",
+        "Each card has an “Order via Email” CTA present and styled consistently with the premium theme.",
+        "Clicking a product card (or a dedicated button) navigates to that product’s detail page."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Render exactly two product cards (Parametric Wall Art, Wooden Lamp) sourced from frontend/src/data/products.ts, each displaying high-quality image, name, short description, price, and an “Order via Email” CTA, plus navigation to product detail on click or via a dedicated action."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "create",
+          "description": "Create a minimal premium product card component with subtle hover states and an “Order via Email” button; use shadcn-ui Card/Button where appropriate for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/mailto.ts",
+          "operation": "create",
+          "description": "Add a helper to build properly encoded mailto links used by the Products page and other mailto-based flows."
+        },
+        {
+          "path": "frontend/src/data/products.ts",
+          "operation": "modify",
+          "description": "Include the required product card fields (name, short description, price, primary image) and stable slugs for routing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-5",
+      "summary": "Create product detail pages for both products with a gallery, premium typography, description, material details, dimensions, and clear price display.",
+      "acceptanceCriteria": [
+        "Each product has its own detail page with a gallery (multiple images or gallery UI even if using repeated/generated images).",
+        "Material details and dimensions are visible and easy to scan.",
+        "Price is prominent and clearly readable on both desktop and mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Implement the product detail layout: large image gallery, clean typography, prominent price, product description, material details, and dimensions; ensure content renders per product slug and is mobile-first."
+        },
+        {
+          "path": "frontend/src/components/ImageGallery.tsx",
+          "operation": "create",
+          "description": "Create a simple responsive gallery UI (thumbnail strip / selectable images) suitable for premium presentation; use shadcn-ui components if helpful (e.g., buttons) for consistent interaction. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/data/products.ts",
+          "operation": "modify",
+          "description": "Attach per-product gallery image arrays referencing frontend/public/assets/generated/product-parametric-wall-art-1.dim_1200x1200.png, frontend/public/assets/generated/product-parametric-wall-art-2.dim_1200x1200.png, frontend/public/assets/generated/product-wooden-lamp-1.dim_1200x1200.png, and frontend/public/assets/generated/product-wooden-lamp-2.dim_1200x1200.png; also include material details and dimensions for rendering."
+        }
+      ]
+    },
+    {
+      "id": "REQ-6",
+      "summary": "Add an on-site order form (no email sending) on product detail pages with validation and navigation to an on-screen confirmation flow.",
+      "acceptanceCriteria": [
+        "Product Name is auto-filled based on the product being ordered.",
+        "Form validates required fields and reasonable formats (e.g., email, quantity > 0) with inline errors.",
+        "On submit, the user is taken to an Order Confirmation screen showing the success message and UPI payment instructions (no attempt to send emails)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/OrderForm.tsx",
+          "operation": "create",
+          "description": "Implement the on-site order form UI with fields Name, Phone, Email, Address, Product Name (auto-filled/readonly from the current product), and Quantity; provide inline validation and submit behavior that navigates to the Order Confirmation screen while passing the entered order details (client-side only). Use shadcn-ui input/form primitives where available for consistent styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Mount OrderForm below the product details; ensure Product Name is auto-filled from the loaded product and submission navigates to the Order Confirmation route (no server-side email and no backend persistence)."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Read the submitted order details from client-side navigation state (or equivalent) and display a minimal summary alongside UPI-only payment instructions, without attempting to send email."
+        }
+      ]
+    },
+    {
+      "id": "REQ-7",
+      "summary": "Create an Order Confirmation & Payment screen that shows the exact confirmation message, UPI ID, and a scannable QR image for UPI-only payment.",
+      "acceptanceCriteria": [
+        "Confirmation message text matches exactly.",
+        "UPI ID “7340565016@ybl” is clearly visible.",
+        "A QR code image is displayed at a readable size on mobile and desktop.",
+        "The UI indicates UPI-only and no COD in a clear, minimal way."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Render the exact message “Thank you for your order. Please complete payment via UPI to confirm.”, clearly display the UPI ID “7340565016@ybl”, and show the QR image frontend/public/assets/generated/upi-qr-7340565016ybl.dim_512x512.png at a readable responsive size; include a clear minimal note indicating UPI-only and no COD."
+        },
+        {
+          "path": "frontend/src/components/PaymentUPIBlock.tsx",
+          "operation": "create",
+          "description": "Create a reusable UPI payment block component (message, UPI ID, QR image, UPI-only note) with premium styling and responsive layout; use shadcn-ui Card/Typography patterns if appropriate. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Wire PaymentUPIBlock into the confirmation page and ensure consistent spacing/typography with the global theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-8",
+      "summary": "Implement “Order via Email” as a mailto fallback opening the user’s email client with recipient, subject, and prefilled body including key fields.",
+      "acceptanceCriteria": [
+        "No backend/email service is used; behavior relies on a mailto: link.",
+        "Recipient is gtmaster114@gmail.com.",
+        "Email subject includes the product name.",
+        "Email body includes placeholders or populated values for: Name, Phone, Email, Address, Product Name, Quantity (where available)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/utils/mailto.ts",
+          "operation": "modify",
+          "description": "Implement a mailto builder that targets gtmaster114@gmail.com and supports subject/body templating; ensure the subject includes product name and body includes Name, Phone, Email, Address, Product Name, Quantity (populated when known, otherwise placeholders)."
+        },
+        {
+          "path": "frontend/src/components/ProductCard.tsx",
+          "operation": "modify",
+          "description": "Wire the “Order via Email” button to a mailto link created by frontend/src/utils/mailto.ts (recipient gtmaster114@gmail.com) with subject including the product name and a body containing the key order fields (placeholders acceptable). Use shadcn-ui Button styling for the CTA. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure each of the two product cards exposes the mailto-based “Order via Email” CTA without invoking any server-side or third-party email sending."
+        }
+      ]
+    },
+    {
+      "id": "REQ-9",
+      "summary": "Build the Contact page with visible email, phone section (placeholder if unknown), and a simple contact form that uses mailto fallback.",
+      "acceptanceCriteria": [
+        "Contact page visibly lists the email gtmaster114@gmail.com.",
+        "A phone number section is present (if no number is provided, show the section with a placeholder like “Phone: Coming soon” rather than inventing a number).",
+        "Contact form exists and submits via mailto fallback (opens email client) without server-side email."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Render business email gtmaster114@gmail.com prominently, add a phone number section with placeholder text (e.g., “Phone: Coming soon”), and implement a simple contact form (Name, Email, Message) that opens the user’s email client via mailto (no server-side email)."
+        },
+        {
+          "path": "frontend/src/components/ContactForm.tsx",
+          "operation": "create",
+          "description": "Create a contact form component with accessible labels and client-side validation basics; submit via mailto to gtmaster114@gmail.com using frontend/src/utils/mailto.ts. Use shadcn-ui input/button components for consistent premium styling. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/utils/mailto.ts",
+          "operation": "modify",
+          "description": "Add a dedicated contact mailto template (subject/body) that includes Name, Email, and Message fields properly encoded."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Wire ContactForm into the Contact page and ensure layout aligns with the global premium theme."
+        }
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "summary": "Ensure mobile-first responsiveness, accessibility, SEO-friendly semantics, optimized images, and per-route titles/meta descriptions.",
+      "acceptanceCriteria": [
+        "Pages use semantic structure (single H1 per page; meaningful section headings).",
+        "Forms have accessible labels and keyboard-friendly controls.",
+        "Images are sized appropriately and do not cause major layout shifts.",
+        "Each route sets an appropriate document title and basic meta description."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Add a baseline meta description (site-wide default) while keeping the existing title; ensure the document remains minimal and fast-loading."
+        },
+        {
+          "path": "frontend/src/components/Seo.tsx",
+          "operation": "create",
+          "description": "Create a small SEO helper component to set document title and basic meta description per route (client-side) without adding new pages."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic structure (single H1) and apply per-page title/meta via Seo; ensure hero image uses appropriate sizing attributes and responsive behavior."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic structure (single H1) and apply per-page title/meta via Seo; confirm product images are responsive and include meaningful alt text."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic structure (single H1), apply per-product title/meta via Seo, ensure gallery images are responsive, and confirm form controls are accessible with labels and keyboard-friendly focus states."
+        },
+        {
+          "path": "frontend/src/pages/ContactPage.tsx",
+          "operation": "modify",
+          "description": "Ensure semantic structure (single H1) and apply per-page title/meta via Seo; confirm contact form labels and keyboard interactions meet accessibility expectations."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Apply per-page title/meta via Seo and ensure the QR image is responsive and does not cause layout shifts."
+        }
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "summary": "Add the required generated static images under frontend/public/assets/generated and render them in the UI (hero, product images, wood texture background, UPI QR).",
+      "acceptanceCriteria": [
+        "Generated images exist under frontend/public/assets/generated and are referenced directly by the UI (no backend image serving).",
+        "Home hero, product cards/details, and UPI QR code all render using these assets.",
+        "Images remain crisp on high-DPI screens and are responsive."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/hero-wood.dim_1600x900.png",
+          "operation": "create",
+          "description": "Add the generated hero image asset at the exact required path for direct UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-parametric-wall-art-1.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated product image asset at the exact required path for direct UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-parametric-wall-art-2.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated secondary product image asset at the exact required path for direct UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-wooden-lamp-1.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated product image asset at the exact required path for direct UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/product-wooden-lamp-2.dim_1200x1200.png",
+          "operation": "create",
+          "description": "Add the generated secondary product image asset at the exact required path for direct UI reference."
+        },
+        {
+          "path": "frontend/public/assets/generated/wood-texture-subtle.dim_2048x2048.png",
+          "operation": "create",
+          "description": "Add the generated subtle wood texture asset at the exact required path for direct UI reference (used in global/background theming)."
+        },
+        {
+          "path": "frontend/public/assets/generated/upi-qr-7340565016ybl.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated UPI QR code image at the exact required path for direct UI reference on the Order Confirmation screen."
+        },
+        {
+          "path": "frontend/src/pages/HomePage.tsx",
+          "operation": "modify",
+          "description": "Wire frontend/public/assets/generated/hero-wood.dim_1600x900.png into the hero UI with responsive sizing and appropriate alt text."
+        },
+        {
+          "path": "frontend/src/pages/ProductsPage.tsx",
+          "operation": "modify",
+          "description": "Wire the primary product images into the product cards using the generated assets referenced from frontend/src/data/products.ts."
+        },
+        {
+          "path": "frontend/src/pages/ProductDetailPage.tsx",
+          "operation": "modify",
+          "description": "Wire the full product galleries (including secondary images) using the generated assets referenced from frontend/src/data/products.ts."
+        },
+        {
+          "path": "frontend/src/pages/OrderConfirmationPage.tsx",
+          "operation": "modify",
+          "description": "Wire frontend/public/assets/generated/upi-qr-7340565016ybl.dim_512x512.png into the confirmation UI with responsive sizing and appropriate alt text."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Ensure the subtle background texture uses frontend/public/assets/generated/wood-texture-subtle.dim_2048x2048.png in a minimal, premium way without harming readability or performance."
+        }
+      ]
+    }
+  ]
+}
