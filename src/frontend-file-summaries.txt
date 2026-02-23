@@ -3,7 +3,7 @@
   "frontend/src/components/SiteLayout.tsx": "Shared layout wrapper component that renders the primary navigation header, main content outlet, and footer with Heart icon and attribution link.",
   "frontend/src/components/PrimaryNav.tsx": "Responsive navigation header component with mobile menu toggle, displaying links to Home, Products, and Contact pages with active state highlighting.",
   "frontend/src/components/Seo.tsx": "SEO helper component that dynamically sets document title and meta description for each page route.",
-  "frontend/src/data/products.ts": "Static product catalog defining two products (Parametric Wall Art and Wooden Lamp) with complete details including images, descriptions, specifications, and pricing.",
+  "frontend/src/data/products.ts": "Static product catalog defining four products (Wooden Bowl, Wooden Tray, Wooden Elephant, Wooden Jewelry Box) with complete details including updated images from generated assets, descriptions, specifications, and revised pricing ranging from ₹1,499 to ₹2,999.",
   "frontend/src/utils/mailto.ts": "Utility functions to generate properly encoded mailto links for order inquiries and contact form submissions to gtmaster114@gmail.com.",
   "frontend/src/pages/HomePage.tsx": "Home page component featuring hero section with tagline \"Crafted in Wood. Designed with Soul.\", CTA buttons using navigate with proper params, and a \"Why Suthar's Product\" section.",
   "frontend/src/pages/ProductsPage.tsx": "Products listing page displaying two product cards in a responsive grid with navigation to individual product detail pages using proper TanStack Router params.",

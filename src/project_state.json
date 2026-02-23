@@ -1,93 +1,30 @@
 {
   "schemaVersion": "1.0.0",
-  "projectStateVersion": 5,
-  "summary": "Design and build a modern, minimalistic, premium e-commerce website named “Suthar’s Product” for two handcrafted wooden products, featuring product listing/detail pages, on-site order form + confirmation, and UPI-only payment instructions (no Gmail/email-based order notifications).",
+  "projectStateVersion": 3,
+  "summary": "Suthar's Product website - e-commerce platform for handcrafted wooden products with UPI payment integration",
+  "architectural_notes": [
+    "E-commerce site with UPI payment integration (7340565016@ybl)",
+    "Product catalog: Parametric Wall Art and Wooden Lamp",
+    "Order flow: form submission → UPI payment confirmation",
+    "No email notifications (Email feature disabled)"
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- Handcrafted wooden decorative bowl with natural grain texture, professional product photography on white background (wooden-bowl.dim_800x800.png)\n- Elegant wooden serving tray with handles, natural finish, studio lighting (wooden-tray.dim_800x800.png)\n- Carved wooden elephant figurine with intricate details, artistic product shot (wooden-elephant.dim_800x800.png)\n- Premium wooden jewelry box with brass hardware, luxury product photography (wooden-jewelry-box.dim_800x800.png)",
   "existing_features": [
     {
-      "id": "feature-create-a-cohesive-modern-minimal-premium-visual-theme-for-suthar-s-product-that-feels-earthy-and-artisan-crafted-warm-wood-browns-beige-off-white-charcoal-with-generous-whitespace-subtle-shadows-and-calm-hover-scroll-animations-apply-consistently-across-all-pages-and-components",
-      "title": "Create a cohesive, modern, minimal, premium visual theme for “Suthar’s Product” that feels earthy and artisan-crafted (warm wood browns, beige/off-white, charcoal), with generous whitespace, subtle shadows, and calm hover/scroll animations; apply consistently across all pages and components.",
+      "id": "feature-replace-all-placeholder-product-images-in-frontend-src-data-products-ts-with-new-product-photos",
+      "title": "Replace all placeholder product images in frontend/src/data/products.ts with new product photos",
       "reqIds": [
         "REQ-1"
       ],
       "version": 1
     },
     {
-      "id": "feature-implement-the-site-structure-and-routing-for-home-products-product-detail-one-route-per-product-contact-and-an-order-confirmation-screen",
-      "title": "Implement the site structure and routing for: Home, Products, Product Detail (one route per product), Contact, and an Order Confirmation screen.",
+      "id": "feature-update-the-pricing-for-all-products-in-frontend-src-data-products-ts-to-reflect-current-market-rates",
+      "title": "Update the pricing for all products in frontend/src/data/products.ts to reflect current market rates",
       "reqIds": [
         "REQ-2"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-build-the-home-page-hero-section-with-a-large-product-wood-themed-image-the-tagline-crafted-in-wood-designed-with-soul-and-cta-buttons-view-products-and-order-now-that-navigate-appropriately",
-      "title": "Build the Home page hero section with a large product/wood-themed image, the tagline “Crafted in Wood. Designed with Soul.”, and CTA buttons “View Products” and “Order Now” that navigate appropriately.",
-      "reqIds": [
-        "REQ-3"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-a-products-page-with-exactly-two-minimal-premium-product-cards-parametric-wall-art-and-wooden-lamp-each-card-must-show-a-high-quality-image-product-name-short-description-price-and-an-order-via-email-button",
-      "title": "Implement a Products page with exactly two minimal premium product cards: Parametric Wall Art and Wooden Lamp; each card must show a high-quality image, product name, short description, price, and an “Order via Email” button.",
-      "reqIds": [
-        "REQ-4"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-product-detail-pages-for-both-products-with-a-large-image-gallery-clean-typography-product-description-material-details-dimensions-and-clearly-displayed-price",
-      "title": "Implement Product Detail pages for both products with: a large image gallery, clean typography, product description, material details, dimensions, and clearly displayed price.",
-      "reqIds": [
-        "REQ-5"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-an-on-site-order-form-no-email-sending-on-the-product-detail-page-with-fields-name-phone-email-address-product-name-auto-filled-from-the-product-quantity-validate-inputs-and-submit-to-an-on-screen-confirmation-flow",
-      "title": "Implement an on-site Order Form (no email sending) on the Product Detail page with fields: Name, Phone, Email, Address, Product Name (auto-filled from the product), Quantity; validate inputs and submit to an on-screen confirmation flow.",
-      "reqIds": [
-        "REQ-6"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-create-an-order-confirmation-payment-screen-that-displays-thank-you-for-your-order-please-complete-payment-via-upi-to-confirm-and-shows-the-upi-id-7340565016-ybl-clearly-along-with-a-scannable-upi-qr-code-image",
-      "title": "Create an Order Confirmation & Payment screen that displays: “Thank you for your order. Please complete payment via UPI to confirm.” and shows the UPI ID 7340565016@ybl clearly along with a scannable UPI QR code image.",
-      "reqIds": [
-        "REQ-7"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-implement-order-via-email-buttons-as-a-mailto-based-fallback-not-server-side-email-clicking-opens-the-user-s-email-client-with-recipient-set-to-gtmaster114-gmail-com-and-prefilled-subject-body-including-product-name-and-the-key-order-fields",
-      "title": "Implement “Order via Email” buttons as a mailto-based fallback (not server-side email): clicking opens the user’s email client with recipient set to gtmaster114@gmail.com and prefilled subject/body including product name and the key order fields.",
-      "reqIds": [
-        "REQ-8"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-build-the-contact-page-to-display-the-business-email-address-gtmaster114-gmail-com-and-a-phone-number-section-plus-a-simple-contact-form-name-email-message-that-uses-a-mailto-fallback-no-email-sending-service",
-      "title": "Build the Contact page to display the business email address (gtmaster114@gmail.com) and a phone number section, plus a simple contact form (Name, Email, Message) that uses a mailto fallback (no email sending service).",
-      "reqIds": [
-        "REQ-9"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-ensure-the-site-is-mobile-first-responsive-seo-friendly-and-fast-loading-semantic-headings-accessible-form-labels-optimized-images-and-sensible-meta-title-tags-per-page",
-      "title": "Ensure the site is mobile-first, responsive, SEO-friendly, and fast-loading: semantic headings, accessible form labels, optimized images, and sensible meta/title tags per page.",
-      "reqIds": [
-        "REQ-10"
-      ],
-      "version": 1
-    },
-    {
-      "id": "feature-add-generated-static-image-assets-to-the-project-and-render-them-in-the-ui-from-frontend-public-assets-generated-hero-image-product-images-subtle-wood-texture-background-and-upi-qr-code",
-      "title": "Add generated static image assets to the project and render them in the UI from frontend/public/assets/generated (hero image, product images, subtle wood texture/background, and UPI QR code).",
-      "reqIds": [
-        "REQ-11"
       ],
       "version": 1
     }
@@ -95,97 +32,19 @@
   "new_feature_requests": [
     {
       "id": "AR-1",
-      "summary": "Create responsive website structure (Home, Products, Product Detail, Contact) for “Suthar’s Product” with minimal premium design and animations",
+      "summary": "Replace placeholder product images with real photos",
       "reqIds": [],
       "status": "pending"
     },
     {
       "id": "AR-2",
-      "summary": "Implement Products page with 2 product cards (Parametric Wall Art, Wooden Lamp) including images, short description, price, and “Order via Email” CTA",
+      "summary": "Update product pricing",
       "reqIds": [],
       "status": "pending"
-    },
-    {
-      "id": "AR-3",
-      "summary": "Implement Product Detail page with image gallery, description, material details, dimensions, price, and order form (Name, Phone, Email, Address, Product Name, Quantity)",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-5",
-      "summary": "Implement Contact page with displayed email/phone and a simple contact form",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-6",
-      "summary": "Add SEO-friendly structure and performance/fast-loading considerations (mobile-first, clean markup)",
-      "reqIds": [],
-      "status": "pending"
-    },
-    {
-      "id": "AR-7",
-      "summary": "Implement order submission flow WITHOUT Gmail/email sending: validate order form, show on-screen confirmation + UPI-only payment instructions (UPI ID 7340565016@ybl + QR code), optionally provide a mailto fallback for manual emailing",
-      "reqIds": [],
-      "status": "pending"
-    }
-  ],
-  "architecturalNotes": [
-    "Payment is Online UPI only (no COD). Display UPI ID 7340565016@ybl and a QR code on post-order confirmation.",
-    "Brand/design direction: minimal, clean, earthy, elegant; warm wood browns/beige/off-white/charcoal palette; modern sans-serif; lots of whitespace; smooth scrolling + subtle hover animations; mobile-first responsive.",
-    "Order flow will not send email notifications; use an on-site order form with confirmation screen + UPI-only payment instructions (UPI ID 7340565016@ybl and QR code). Optionally include a mailto: fallback for manual emailing from the user’s email client."
-  ],
-  "knownIssues": [],
-  "isFixRequest": false,
-  "imageRequirements": "## Required Images\n- Premium minimal hero photograph/illustration featuring handcrafted wooden product aesthetic with warm earthy tones (hero-wood.dim_1600x900.png)\n- Product image for Parametric Wall Art in a clean premium setting (product-parametric-wall-art-1.dim_1200x1200.png)\n- Secondary product image for Parametric Wall Art (product-parametric-wall-art-2.dim_1200x1200.png)\n- Product image for Wooden Lamp in a clean premium setting with warm light (product-wooden-lamp-1.dim_1200x1200.png)\n- Secondary product image for Wooden Lamp (product-wooden-lamp-2.dim_1200x1200.png)\n- Subtle seamless wood texture background (wood-texture-subtle.dim_2048x2048.png)\n- UPI QR code image for UPI ID 7340565016@ybl (upi-qr-7340565016ybl.dim_512x512.png)",
-  "generatedImages": [
-    {
-      "filename": "hero-wood.dim_1600x900.png",
-      "description": "Premium minimal hero photograph/illustration featuring handcrafted wooden product aesthetic with warm earthy tones",
-      "targetWidth": 1600,
-      "targetHeight": 900
-    },
-    {
-      "filename": "product-parametric-wall-art-1.dim_1200x1200.png",
-      "description": "Product image for Parametric Wall Art in a clean premium setting",
-      "targetWidth": 1200,
-      "targetHeight": 1200
-    },
-    {
-      "filename": "product-parametric-wall-art-2.dim_1200x1200.png",
-      "description": "Secondary product image for Parametric Wall Art",
-      "targetWidth": 1200,
-      "targetHeight": 1200
-    },
-    {
-      "filename": "product-wooden-lamp-1.dim_1200x1200.png",
-      "description": "Product image for Wooden Lamp in a clean premium setting with warm light",
-      "targetWidth": 1200,
-      "targetHeight": 1200
-    },
-    {
-      "filename": "product-wooden-lamp-2.dim_1200x1200.png",
-      "description": "Secondary product image for Wooden Lamp",
-      "targetWidth": 1200,
-      "targetHeight": 1200
-    },
-    {
-      "filename": "wood-texture-subtle.dim_2048x2048.png",
-      "description": "Subtle seamless wood texture background",
-      "targetWidth": 2048,
-      "targetHeight": 2048
-    },
-    {
-      "filename": "upi-qr-7340565016ybl.dim_512x512.png",
-      "description": "UPI QR code image for UPI ID 7340565016@ybl",
-      "targetWidth": 512,
-      "targetHeight": 512
     }
   ],
   "gameProjectType": "none",
-  "projectName": "Suthar’s Product",
+  "projectName": "Suthar's Product",
   "clarification_mode": "instant",
-  "clarification_rounds": 0,
-  "requiresBackendChanges": false,
-  "requiresFrontendChanges": true
+  "clarification_rounds": 0
 }

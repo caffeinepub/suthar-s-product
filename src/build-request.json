@@ -1,253 +1,64 @@
 {
   "kind": "build_request",
-  "title": "Build “Suthar’s Product” minimal premium storefront with on-screen order confirmation + UPI-only payment (no Gmail/email sending)",
+  "title": "Update product images and pricing",
+  "projectName": "Suthar's Product",
   "priority": "normal",
   "requirements": [
     {
       "id": "REQ-1",
-      "text": "Create a cohesive, modern, minimal, premium visual theme for “Suthar’s Product” that feels earthy and artisan-crafted (warm wood browns, beige/off-white, charcoal), with generous whitespace, subtle shadows, and calm hover/scroll animations; apply consistently across all pages and components.",
+      "text": "Replace all placeholder product images in frontend/src/data/products.ts with new product photos",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-latest"
         ],
         "quotes": [
-          "Design a modern, minimalistic, and premium e-commerce website named “Suthar’s Product”",
-          "Color palette: warm wood browns, beige, off-white, charcoal",
-          "Lots of white space",
-          "Smooth scrolling & subtle hover animations"
+          "i wnat to change image"
         ]
       },
       "acceptanceCriteria": [
-        "All pages share a consistent color palette, typography, spacing, and component styling aligned with an earthy premium aesthetic (no blue/purple-dominant theme).",
-        "Buttons/cards include subtle hover states; page transitions/scrolling feel smooth without heavy effects.",
-        "Layout is uncluttered and premium (ample whitespace, restrained decorative elements)."
+        "All products in the products array have updated image paths",
+        "Images are properly referenced in the public/assets directory",
+        "Image gallery displays the new product photos",
+        "Product cards show the new images on the products listing page"
       ]
     },
     {
       "id": "REQ-2",
-      "text": "Implement the site structure and routing for: Home, Products, Product Detail (one route per product), Contact, and an Order Confirmation screen.",
+      "text": "Update the pricing for all products in frontend/src/data/products.ts to reflect current market rates",
       "target": "frontend",
       "source": {
         "messageIds": [
-          "msg-1"
+          "msg-latest"
         ],
         "quotes": [
-          "Website Structure: Home Page, Products Page, Product Detail Page, Contact Page",
-          "Order Confirmation & Payment"
+          "prising"
         ]
       },
       "acceptanceCriteria": [
-        "Navigation allows reaching Home, Products, each Product Detail page, Contact, and Order Confirmation.",
-        "Routes are SEO-friendly and readable (e.g., /products and product-specific paths).",
-        "All routes render correctly on refresh (no blank pages)."
-      ]
-    },
-    {
-      "id": "REQ-3",
-      "text": "Build the Home page hero section with a large product/wood-themed image, the tagline “Crafted in Wood. Designed with Soul.”, and CTA buttons “View Products” and “Order Now” that navigate appropriately.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Home Page Hero section with a large product image",
-          "Tagline: “Crafted in Wood. Designed with Soul.”",
-          "Call-to-action buttons: View Products, Order Now"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Hero displays the tagline exactly as provided.",
-        "“View Products” navigates to the Products page.",
-        "“Order Now” navigates to Products or to a primary ordering entry point (e.g., first product detail) without requiring email sending."
-      ]
-    },
-    {
-      "id": "REQ-4",
-      "text": "Implement a Products page with exactly two minimal premium product cards: Parametric Wall Art and Wooden Lamp; each card must show a high-quality image, product name, short description, price, and an “Order via Email” button.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Products (2 only): Parametric Wall Art… Wooden Lamp…",
-          "Products Page Minimal product cards High-quality images Product name, short description, price “Order via Email” button on each product"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Only two products are shown.",
-        "Each product card includes image, name, short description, and price.",
-        "Each card has an “Order via Email” CTA present and styled consistently with the premium theme.",
-        "Clicking a product card (or a dedicated button) navigates to that product’s detail page."
-      ]
-    },
-    {
-      "id": "REQ-5",
-      "text": "Implement Product Detail pages for both products with: a large image gallery, clean typography, product description, material details, dimensions, and clearly displayed price.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Product Detail Page Large product image gallery",
-          "Product description, material details, dimensions",
-          "Price clearly displayed"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Each product has its own detail page with a gallery (multiple images or gallery UI even if using repeated/generated images).",
-        "Material details and dimensions are visible and easy to scan.",
-        "Price is prominent and clearly readable on both desktop and mobile."
-      ]
-    },
-    {
-      "id": "REQ-6",
-      "text": "Implement an on-site Order Form (no email sending) on the Product Detail page with fields: Name, Phone, Email, Address, Product Name (auto-filled from the product), Quantity; validate inputs and submit to an on-screen confirmation flow.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1",
-          "msg-5"
-        ],
-        "quotes": [
-          "Order Form (Name, Phone, Email, Address, Product Name, Quantity)",
-          "ok, the do without gmail order"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Product Name is auto-filled based on the product being ordered.",
-        "Form validates required fields and reasonable formats (e.g., email, quantity > 0) with inline errors.",
-        "On submit, the user is taken to an Order Confirmation screen showing the success message and UPI payment instructions (no attempt to send emails)."
-      ]
-    },
-    {
-      "id": "REQ-7",
-      "text": "Create an Order Confirmation & Payment screen that displays: “Thank you for your order. Please complete payment via UPI to confirm.” and shows the UPI ID 7340565016@ybl clearly along with a scannable UPI QR code image.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Display a confirmation message: “Thank you for your order. Please complete payment via UPI to confirm.”",
-          "Show UPI ID / QR code clearly",
-          "and the upi id is 7340565016@ybl"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Confirmation message text matches exactly.",
-        "UPI ID “7340565016@ybl” is clearly visible.",
-        "A QR code image is displayed at a readable size on mobile and desktop.",
-        "The UI indicates UPI-only and no COD in a clear, minimal way."
-      ]
-    },
-    {
-      "id": "REQ-8",
-      "text": "Implement “Order via Email” buttons as a mailto-based fallback (not server-side email): clicking opens the user’s email client with recipient set to gtmaster114@gmail.com and prefilled subject/body including product name and the key order fields.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1",
-          "msg-5"
-        ],
-        "quotes": [
-          "“Order via Email” button on each product",
-          "(order comes on this Gmail address 'gtmaster114@gmail.com' )",
-          "ok, the do without gmail order"
-        ]
-      },
-      "acceptanceCriteria": [
-        "No backend/email service is used; behavior relies on a mailto: link.",
-        "Recipient is gtmaster114@gmail.com.",
-        "Email subject includes the product name.",
-        "Email body includes placeholders or populated values for: Name, Phone, Email, Address, Product Name, Quantity (where available)."
-      ]
-    },
-    {
-      "id": "REQ-9",
-      "text": "Build the Contact page to display the business email address (gtmaster114@gmail.com) and a phone number section, plus a simple contact form (Name, Email, Message) that uses a mailto fallback (no email sending service).",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Contact Page Email address Phone number Simple contact form",
-          "(order comes on this Gmail address 'gtmaster114@gmail.com' )"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Contact page visibly lists the email gtmaster114@gmail.com.",
-        "A phone number section is present (if no number is provided, show the section with a placeholder like “Phone: Coming soon” rather than inventing a number).",
-        "Contact form exists and submits via mailto fallback (opens email client) without server-side email."
-      ]
-    },
-    {
-      "id": "REQ-10",
-      "text": "Ensure the site is mobile-first, responsive, SEO-friendly, and fast-loading: semantic headings, accessible form labels, optimized images, and sensible meta/title tags per page.",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Fully responsive (mobile-first design)",
-          "SEO-friendly structure",
-          "Fast loading"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Pages use semantic structure (single H1 per page; meaningful section headings).",
-        "Forms have accessible labels and keyboard-friendly controls.",
-        "Images are sized appropriately and do not cause major layout shifts.",
-        "Each route sets an appropriate document title and basic meta description."
-      ]
-    },
-    {
-      "id": "REQ-11",
-      "text": "Add generated static image assets to the project and render them in the UI from frontend/public/assets/generated (hero image, product images, subtle wood texture/background, and UPI QR code).",
-      "target": "frontend",
-      "source": {
-        "messageIds": [
-          "msg-1"
-        ],
-        "quotes": [
-          "Hero section with a large product image",
-          "High-quality images",
-          "Show UPI ID / QR code clearly"
-        ]
-      },
-      "acceptanceCriteria": [
-        "Generated images exist under frontend/public/assets/generated and are referenced directly by the UI (no backend image serving).",
-        "Home hero, product cards/details, and UPI QR code all render using these assets.",
-        "Images remain crisp on high-DPI screens and are responsive."
+        "All product prices are updated in the products array",
+        "Prices display correctly on product cards",
+        "Prices display correctly on product detail pages",
+        "Order confirmation page calculates totals using new prices"
       ]
     }
   ],
   "constraints": [
-    "Do not implement any server-side or third-party email sending (EmailJS/Formspree/direct Gmail delivery).",
-    "Use English for all user-facing text.",
-    "Frontend immutable paths must not be edited: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, frontend/src/components/ui.",
-    "Backend must remain single-actor if used; avoid adding backend features unless required by the UI flow."
+    "Do not modify the Product interface structure in frontend/src/data/products.ts",
+    "Maintain the existing image path pattern for product images"
   ],
   "nonGoals": [
-    "Admin dashboard for viewing orders.",
-    "Persisting orders in backend storage.",
-    "Online payments integration beyond displaying UPI ID and QR code.",
-    "Cash on Delivery (COD) option."
+    "Changing the payment system or UPI integration",
+    "Modifying the order flow or form validation",
+    "Updating the site design or layout",
+    "Adding new products to the catalog"
   ],
   "imageRequirements": {
     "required": [
-      "Premium minimal hero photograph/illustration featuring handcrafted wooden product aesthetic with warm earthy tones (hero-wood.dim_1600x900.png)",
-      "Product image for Parametric Wall Art in a clean premium setting (product-parametric-wall-art-1.dim_1200x1200.png)",
-      "Secondary product image for Parametric Wall Art (product-parametric-wall-art-2.dim_1200x1200.png)",
-      "Product image for Wooden Lamp in a clean premium setting with warm light (product-wooden-lamp-1.dim_1200x1200.png)",
-      "Secondary product image for Wooden Lamp (product-wooden-lamp-2.dim_1200x1200.png)",
-      "Subtle seamless wood texture background (wood-texture-subtle.dim_2048x2048.png)",
-      "UPI QR code image for UPI ID 7340565016@ybl (upi-qr-7340565016ybl.dim_512x512.png)"
+      "Handcrafted wooden decorative bowl with natural grain texture, professional product photography on white background (wooden-bowl.dim_800x800.png)",
+      "Elegant wooden serving tray with handles, natural finish, studio lighting (wooden-tray.dim_800x800.png)",
+      "Carved wooden elephant figurine with intricate details, artistic product shot (wooden-elephant.dim_800x800.png)",
+      "Premium wooden jewelry box with brass hardware, luxury product photography (wooden-jewelry-box.dim_800x800.png)"
     ],
     "edits": []
   }
